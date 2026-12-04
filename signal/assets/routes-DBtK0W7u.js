@@ -1,0 +1,1 @@
+import{m as e,n as t}from"./digests-CUpATI17.js";import{t as n}from"./cut-view-DXruaJBh.js";var r=e();function i(){return(0,r.jsx)(n,{date:t})}export{i as component};
