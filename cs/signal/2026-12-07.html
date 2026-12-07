@@ -328,6 +328,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">VYDÁNÍ 8 · 30. LISTOPADU – 6. PROSINCE 2026 · 7 SBĚRNÝCH DNŮ</div>
+        <h2 class="wk-h">Týden, kdy útok dostal plánovač.</h2>
+        <p class="section-lead wk-lead">Sedm sběrných dnů, 63 vydaných položek. Rubrika se vrací po osmi týdnech. Tenhle týden úřady poprvé pojmenovaly celou třídu nástrojů, které útok samy rozplánují — a laboratoře AI přiznaly, co jejich modely našly na druhé straně stolu.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">Co se skutečně pohnulo</h5>
+          <ol class="wk-arc"><li><span class="wk-d">30. 11.</span><span class="wk-t">Čtyři položky. Dva MCP servery (<strong>Todoist, Jupyter</strong>): webová stránka v prohlížeči může přes DNS rebinding sahat na lokální server. Kritická chyba v TLS klientu <strong>Erlang/OTP</strong>.</span></li><li><span class="wk-d">1. 12.</span><span class="wk-t"><strong>CISA pojmenovala agentní útočné frameworky</strong> — ARTEX, Cairn, PentAGI, HexStrike a Cyber Strike AI — a vydala doporučení k obraně. ThreatBook ukončil open-source verzi CyberStrikeAI poté, co ji útočníci použili k automatizaci útoků. Kampaň <strong>React2Keys</strong> poháněná AI ukradla tajné údaje 400 organizacím. Anthropic zveřejnil teoretický kvantový útok na matematiku ML-KEM a ML-DSA.</span></li><li><span class="wk-d">2. 12.</span><span class="wk-t">Microsoft popsal útok na ISP s pomocí AI, který <strong>za 13 minut kompromitoval tři peer servery</strong>. Kanada uvedla, že útok vedený pomocí AI pronikl do jejího systému vývozních povolení. Google a Anthropic: <em>AI našla 18 let starou chybu v UEFI</em>. Docker Sandboxes: sada AI agenta mohla krást API klíče vývojářů.</span></li><li><span class="wk-d">3. 12.</span><span class="wk-t"><strong>vBulletin2Shell</strong> dostal veřejný exploit. Perplexity popsala autonomního agenta postaveného na Cairn, který se ji dva týdny neúspěšně snažil prolomit. Kritická chyba v <strong>JetBrains TeamCity</strong>: převzetí build agentů. OpenAI, Anthropic a Microsoft vyzvali k rychlému přechodu na postkvantovou kryptografii.</span></li><li><span class="wk-d">4. 12.</span><span class="wk-t"><strong>Falešné MCP servery na GitHubu</strong> spustily zloděje dat ještě před prvním voláním nástroje, takže by je nezastavilo ani schvalování v agentovi. Acronis Backup v katalogu zneužívaných chyb CISA. DoorDash: únik dat po útoku s automatizovanými AI nástroji.</span></li><li><span class="wk-d">5. 12.</span><span class="wk-t"><strong>Azure API Management Classic</strong> se zneužívá. Microsoft chybu opravil 19. 11., ale oprava <em>nezneplatnila už vyzrazené přístupové údaje</em> — zákazník musí měnit tajemství sám. PingIDM v katalogu CISA. TeamCity z 3. 12.: první pokusy o zneužití.</span></li><li><span class="wk-d">6. 12.</span><span class="wk-t"><strong>OpenAI a Anthropic potvrdily</strong>, že slabiny v kryptografii, kvůli kterým NSA vyzvala k rychlejšímu přechodu na postkvantové algoritmy, našli jejich výzkumníci při testech nevydaných modelů. FBI varovala před autonomními AI nástroji proti vládě a kritické infrastruktuře. cross-spawn: na Windows může podvržený argument spustit libovolné příkazy.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Kde se to láme</h5>
+          <p>Do tohoto týdne jsme psali o AI útocích po jednom: tady nástroj, tam kampaň. <strong>1. 12. dala CISA té věci jméno a seznam a 6. 12. FBI rozšířila varování z jednoho nástroje na celou třídu.</strong> Útok s plánovačem už není anomálie, je to kategorie s doporučeními k obraně.<br><br>Táž schopnost se ve stejném týdnu ukázala na druhé straně stolu. <strong>Modely laboratoří našly 18 let starou chybu v UEFI a slabiny v kryptografii, kvůli kterým NSA zrychlila přechod na postkvantové algoritmy.</strong> Nástroj, který útok rozplánuje, je tentýž druh nástroje, který najde, co se dosud nenašlo.<br><br>A pod tím se přesouvá místo, kudy útok vstupuje: <strong>MCP servery, sady agentů a vývojářské knihovny</strong> se objevily skoro každý den. Falešný MCP server se spustí dřív, než agent cokoli schválí. A oprava u poskytovatele, jak ukázal Azure, nevrátí to, co už uteklo.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">97</div>
+          <div class="wk-sl">zpráv nad prahem zadržel během týdne denní strop dvanácti položek<span>Prahem prošlo 172 zpráv, vyšlo 63. Strop zasáhl pět ze sedmi dnů; neděle a pondělí ho nedosáhly. Opakování z předchozích dnů jsme vyřazovali a zprávy o téže události slučovali.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">Co tenhle přehled neříká</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>Zprávy o AI v útocích jsou <strong>tvrzení výrobců, úřadů a médií</strong> — nezávisle jsme je neověřili a u FBI, NSA a společného prohlášení OpenAI a Anthropicu jsme četli jen zprávy o nich. Úřady počty incidentů neuvádějí. A jedna věc o nás: <strong>týdny 12. 10. – 29. 11. rubriku nedostaly</strong>, osm týdnů jsme ji vynechali. Počet položek je počet toho, co prošlo prahem a denním stropem — ne míra toho, kolik se toho stalo.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Sedm dnů, sedm stránek. Zadržené i sloučené zprávy zůstávají v záznamu.</p>
+      </div>
+    </section>
 
     <div class="sf-panel sg-czeu-panel">
       <div class="sd-head"><h5>ČESKO A EU · POSLEDNÍCH 7 DNÍ</h5></div>
