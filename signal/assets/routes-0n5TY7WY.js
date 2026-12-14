@@ -1,0 +1,1 @@
+import{m as e,n as t}from"./digests-Da9-_vaY.js";import{t as n}from"./cut-view-CYlZ6qf8.js";var r=e();function i(){return(0,r.jsx)(n,{date:t})}export{i as component};
