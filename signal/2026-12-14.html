@@ -333,6 +333,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">EDITION 9 · 7–13 DECEMBER 2026 · 7 COLLECTION DAYS</div>
+        <h2 class="wk-h">The week the fix stopped being enough.</h2>
+        <p class="section-lead wk-lead">Seven collection days, 65 published items. One flaw went all the way from fix to mass exploitation in four days, and by the end of the week the vendor itself wrote that patching alone won&#x27;t evict the attacker.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">What actually moved</h5>
+          <ol class="wk-arc"><li><span class="wk-d">7 Dec</span><span class="wk-t">A thin Monday: four items, nothing red. A honeypot that attacks back at an agentic attack framework's operator, and three breaches in finance and healthcare.</span></li><li><span class="wk-d">8 Dec</span><span class="wk-t">An <strong>Exchange Server zero-day</strong> is exploited; Microsoft issued only an emergency mitigation. Critical flaws in <strong>TeamViewer</strong> (CVSS 10) and Apache Submarine with no fix planned. <strong>HashiCorp</strong>: bot accounts pushed a secret-stealing workflow into 12 repositories, including release-signing keys. Microsoft fixed NemesIIS in .NET Framework.</span></li><li><span class="wk-d">9 Dec</span><span class="wk-t">Patch Tuesday with 1,541 fixes and four zero-days. <strong>531 websites tried to get AI coding agents</strong> to hand over entire git repositories. Fortra revoked all Cobalt Strike license keys after an attack reportedly run by AI. Australia Post: breach affecting 5 million customers.</span></li><li><span class="wk-d">10 Dec</span><span class="wk-t"><strong>NemesIIS in CISA's exploited catalog</strong> (added 9 Dec). In the 9 Dec edition we still wrote that Microsoft did not list it as exploited. Plus Cisco Secure Email Gateway with root and F5 BIG-IP APM. In the evening, Binary Defense: <em>4000+ ARTEX nodes</em> mass-exploiting the flaw.</span></li><li><span class="wk-d">11 Dec</span><span class="wk-t"><strong>CISA issued a standalone NemesIIS alert</strong>: patch, then rotate machine keys and review logs. FortiManager and FortiAnalyzer, TeamCity and PAN-OS in the exploited catalog. An out-of-band fix for another IIS flaw. CircleCI's MCP server: unauthenticated code execution.</span></li><li><span class="wk-d">12 Dec</span><span class="wk-t"><strong>Vite</strong> in CISA's catalog, affecting dev servers exposed to the network. Google described a <strong>NetScaler bootkit that survives firmware upgrades</strong> and a SharePoint zero-day exploited two months before the fix. Police seized the Chaos ransomware sites.</span></li><li><span class="wk-d">13 Dec</span><span class="wk-t"><strong>Microsoft: it directly observed ARTEX in many NemesIIS attacks.</strong> On one server a command process launched about a second after the first compilation, then 21 minutes of hunting for machine keys and password hashes. Microsoft advises patching both flaws and rebooting the whole server.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Where it turns</h5>
+          <p>Last week the attack got a planner. This week showed how fast that planner runs. <strong>The NemesIIS fix shipped on 8 Dec, the flaw was in the exploited catalog on 9 Dec, per Binary Defense thousands of ARTEX nodes were mass-exploiting it on 10 Dec, and on 13 Dec Microsoft described the agent working within a second of compromise, hunting for keys.</strong> Four days from fix to mass exploitation.<br><br>For the same reason the fix alone stopped being enough. <strong>Microsoft writes that patching does not evict an attacker who already holds stolen machine keys, and CISA therefore adds key rotation to the patch.</strong> The same pattern as Azure last week: a vendor fix does not bring back what already leaked. And the NetScaler bootkit survives even a firmware upgrade.<br><br>In Czechia the week revolved around the outage of Interior Ministry systems. The authorities have not confirmed the entry point, and the government denied that it was confirmed. From the FBI's public list we counted that 28 of 102 addresses of attackers using AI frameworks sit in Czech networks, most likely cameras and routers used as proxies. That is our reading; we reported it to CSIRT.CZ and the providers, and we do not link it to the attack on the state.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">152</div>
+          <div class="wk-sl">items above the threshold were held back by the daily cap of twelve<span>223 items passed the threshold, the radar picked 71, 65 were published. We dropped repeats from earlier days and paid partner content, merged reports of the same event, and manually added held-back victim reports. The cap hit on five of seven days.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">What this digest doesn&#x27;t say</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>Figures on the scale of exploitation are <strong>claims by individual companies</strong> (Binary Defense, Huntress, GreyNoise, Microsoft). They measure different things, we did not verify them, and they cannot be added up. “Czech devices as proxies” is our reading, not a finding. The item count is what passed the threshold and the daily cap, not a measure of how much happened.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Seven days, seven pages. Held-back and merged items stay on record.</p>
+      </div>
+    </section>
     <div class="sf-panel sg-mitre-panel">
       <div class="sd-head"><h5>MITRE ATT&amp;CK® IN TODAY'S CUT</h5></div>
       <p class="sf-why" style="margin-top:6px">1 of 3 items carry an ATT&amp;CK technique</p>

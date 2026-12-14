@@ -334,6 +334,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">VYDÁNÍ 9 · 7.–13. PROSINCE 2026 · 7 SBĚRNÝCH DNŮ</div>
+        <h2 class="wk-h">Týden, kdy oprava přestala stačit.</h2>
+        <p class="section-lead wk-lead">Sedm sběrných dnů, 65 vydaných položek. Jedna chyba prošla celou cestou od opravy po masové zneužívání za čtyři dny, a výrobce na konci týdne sám napsal, že záplata útočníka nevyhodí.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">Co se skutečně pohnulo</h5>
+          <ol class="wk-arc"><li><span class="wk-d">7. 12.</span><span class="wk-t">Tenké pondělí: čtyři položky, nic červeného. Honeypot, který útočí zpět na provozovatele agentního útočného frameworku, a tři úniky ve financích a zdravotnictví.</span></li><li><span class="wk-d">8. 12.</span><span class="wk-t"><strong>Zero-day v Exchange Serveru</strong> se zneužívá, Microsoft vydal jen nouzovou mitigaci. Kritické chyby v <strong>TeamVieweru</strong> (CVSS 10) a Apache Submarine bez plánované opravy. <strong>HashiCorp</strong>: botí účty protlačily do 12 repozitářů workflow, které kradlo tajemství, včetně klíčů k podepisování vydání. Microsoft opravil NemesIIS v .NET Frameworku.</span></li><li><span class="wk-d">9. 12.</span><span class="wk-t">Patch Tuesday s 1 541 opravami a čtyřmi zero-day. <strong>531 webů zkoušelo přimět AI agenty pro programování</strong>, aby vydali celé git repozitáře. Fortra zneplatnila všechny licenční klíče Cobalt Striku po útoku, který podle zpráv vedla AI. Australia Post: únik dat 5 milionů zákazníků.</span></li><li><span class="wk-d">10. 12.</span><span class="wk-t"><strong>NemesIIS v katalogu zneužívaných chyb CISA</strong> (zapsáno 9. 12.). Ve vydání 9. 12. jsme ještě psali, že ji Microsoft za zneužívanou nevede. K tomu Cisco Secure Email Gateway s právy roota a F5 BIG-IP APM. Večer Binary Defense: <em>4000+ uzlů ARTEX</em> chybu hromadně zneužívá.</span></li><li><span class="wk-d">11. 12.</span><span class="wk-t"><strong>CISA vydala k NemesIIS samostatné varování</strong>: záplatovat, pak vyměnit strojové klíče a projít logy. FortiManager a FortiAnalyzer, TeamCity a PAN-OS v katalogu zneužívaných chyb. Mimořádná oprava další chyby v IIS. MCP server CircleCI: spuštění kódu bez přihlášení.</span></li><li><span class="wk-d">12. 12.</span><span class="wk-t"><strong>Vite</strong> v katalogu CISA, týká se vývojových serverů vystavených do sítě. Google popsal <strong>bootkit na NetScaleru, který přežije i aktualizaci firmwaru</strong>, a zero-day v SharePointu zneužívaný dva měsíce před opravou. Policie zabavila weby ransomwaru Chaos.</span></li><li><span class="wk-d">13. 12.</span><span class="wk-t"><strong>Microsoft: v mnoha útocích přes NemesIIS přímo pozoroval ARTEX.</strong> Na jednom serveru asi sekundu po první kompilaci spustil příkazový proces a pak 21 minut hledal strojové klíče a hashe hesel. Microsoft radí záplatovat obě chyby a restartovat celý server.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Kde se to láme</h5>
+          <p>Minulý týden dostal útok plánovač. Tenhle týden bylo vidět, jak rychle ten plánovač běží. <strong>8. 12. vyšla oprava NemesIIS, 9. 12. byla chyba v katalogu zneužívaných chyb, 10. 12. ji podle Binary Defense hromadně zneužívaly tisíce uzlů ARTEX a 13. 12. Microsoft popsal, že agent po průniku do sekundy pracuje a hledá klíče.</strong> Od opravy po masové zneužívání uběhly čtyři dny.<br><br>A ze stejného důvodu přestala stačit samotná oprava. <strong>Microsoft píše, že záplata nevyhodí útočníka, který už má ukradené strojové klíče, a CISA proto k záplatě přidává jejich výměnu.</strong> Stejný vzorec jako minulý týden u Azure: oprava u výrobce nevrátí, co už uteklo. A bootkit na NetScaleru přežije i aktualizaci firmwaru.<br><br>V Česku se týden točil kolem výpadku systémů ministerstva vnitra. Vstupní vektor útoku úřady nepotvrdily a vláda popřela, že by byl potvrzený. Z veřejného seznamu FBI jsme spočítali, že 28 ze 102 adres infrastruktury útočníků s AI frameworky leží v českých sítích. Nejspíš jde o kamery a routery použité jako proxy. Je to náš výklad, nahlásili jsme to CSIRT.CZ a poskytovatelům a se státním útokem to nespojujeme.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">152</div>
+          <div class="wk-sl">zpráv nad prahem zadržel během týdne denní strop dvanácti položek<span>Prahem prošlo 223 zpráv, radar vybral 71, vyšlo 65. Opakování z předchozích dnů a placený obsah partnerů jsme vyřazovali, zprávy o téže události slučovali a zadržené zprávy o obětech ručně přidávali. Strop zasáhl pět ze sedmi dnů.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">Co tenhle přehled neříká</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>Čísla o rozsahu zneužívání jsou <strong>tvrzení jednotlivých firem</strong> (Binary Defense, Huntress, GreyNoise, Microsoft). Měří různé věci, neověřovali jsme je a nedají se sčítat. Výklad „česká zařízení jako proxy“ je náš, ne zjištění. Počet položek je počet toho, co prošlo prahem a denním stropem, ne míra toho, kolik se toho stalo.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Sedm dnů, sedm stránek. Zadržené i sloučené zprávy zůstávají v záznamu.</p>
+      </div>
+    </section>
     <div class="sf-panel sg-mitre-panel">
       <div class="sd-head"><h5>MITRE ATT&amp;CK® V DNEŠNÍM ŘEZU</h5></div>
       <p class="sf-why" style="margin-top:6px">1 z 3 položek má techniku ATT&amp;CK</p>
