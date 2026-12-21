@@ -333,6 +333,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">EDITION 10 · 14–20 DECEMBER 2026 · 7 COLLECTION DAYS</div>
+        <h2 class="wk-h">The week the target was the developer&#x27;s desk.</h2>
+        <p class="section-lead wk-lead">Seven collection days, 69 published items. Again and again this week, attackers went not for the server but for the developer: their AI tool credentials, their tokens, their CI, and the commands they paste into their own terminal.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">What actually moved</h5>
+          <ol class="wk-arc"><li><span class="wk-d">14 Dec</span><span class="wk-t">A thin Monday: three items. The CircleCI MCP server with arbitrary file write, and <strong>ZITADEL</strong>, where per the advisory an account could be taken over without login through passkey enrollment.</span></li><li><span class="wk-d">15 Dec</span><span class="wk-t"><strong>Vite</strong>: per Lupovis, the flaw had been exploited since 15 November, and on exposed dev servers attackers went first for credentials to AI coding tools. Shai-Hulud returned, this time reportedly targeting AI agents, and the official release of the Zotero MCP server was reportedly hijacked to deliver malware.</span></li><li><span class="wk-d">16 Dec</span><span class="wk-t"><strong>VMware vCenter</strong> in the CISA catalog of exploited flaws: an authentication bypass through the directory service. An attack on Deutz engine diagnostics software reportedly spread quickly through the supply chain. NetScaler: per a report, a suspected AI agent took configs in a six-hour attack.</span></li><li><span class="wk-d">17 Dec</span><span class="wk-t"><strong>Cisco Secure Firewall ASA and FTD</strong>: unauthenticated code execution as root, CVSS 10, exploited per Cisco and CISA. CISA says ransomware gangs are now exploiting the vCenter flaw. Attackers reportedly breached the Julia language's CI and took AWS keys and PyPI tokens.</span></li><li><span class="wk-d">18 Dec</span><span class="wk-t"><strong>ServiceNow AI Platform</strong>: limited exploitation before remediation, per the vendor. Microsoft confirmed IIS2Bleed exploitation, Barracuda patched an ESG zero-day. Researchers reportedly planted packages and <strong>AI agents at Fortune 500 firms downloaded them</strong>.</span></li><li><span class="wk-d">19 Dec</span><span class="wk-t"><strong>Mitel MiCollab</strong>: eight exploited flaws in the CISA catalog. LiteLLM proxy flaws that reportedly enable admin takeover and theft of AI provider keys. <strong>1Password</strong>: the breach began with a fake job interview and malware on a developer's personal computer. Per Notes from Poland, the attack on Orlen also knocked out fuel dispensers and payments at stations in the Czech Republic.</span></li><li><span class="wk-d">20 Dec</span><span class="wk-t"><strong>Fake "fixes" under GitHub bug reports</strong>, including on OpenAI Codex and Anthropic Claude Code, tell users to paste a PowerShell command that fetches a malware loader, per BleepingComputer. Acronis: two exploited flaws in its cPanel plugin.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Where it breaks</h5>
+          <p>For two weeks we wrote about attacker speed and about how a fix does not bring back what already leaked. This week what changed is <strong>where the attacker aims</strong>. Not at a server on the network, but at the person who writes the code, and at the tools around them.<br><br>At 1Password the path is fully described by the company: a fake interview, a task downloaded to a personal computer, over an open SSH session to the work laptop, from there a GitHub CLI token, then CI/CD and finally production. At Vite, per Lupovis, attackers went first for AI tool credentials. At LiteLLM, per the report, it is AI provider keys. With the fake GitHub fixes, all it takes is for the developer to paste the command themselves.<br><br><strong>A developer's workstation and the credentials of their AI tools are now as valuable as production, because they lead into it.</strong> And a second side is emerging: an AI agent that downloads a planted package on its own is a new entry point that the usual threat model does not account for.<br><br>In Czechia the week was quieter than the last. The closest hit came via Poland: per Notes from Poland, the attack on Orlen knocked out dispensers and payments at stations here too. The source does not detail the impact in Czechia, and Russian involvement is not yet confirmed.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">158</div>
+          <div class="wk-sl">items above the threshold were held back this week by the daily cap of twelve<span>227 items passed the threshold, the radar selected 69, 69 were published. We dropped repeats from earlier days and commentary, merged reports of the same event and manually added held-back reports about victims. The cap hit on five of seven days.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">What this summary does not say</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>The "the target is the developer" pattern is <strong>our reading</strong> across separate reports, not the finding of one study. Many items rest on a single source or a company's claim (Lupovis, 1Password, BleepingComputer); we did not verify them, and labels of attacks as "AI" are taken from the sources. The item count is what passed the threshold and the daily cap, not a measure of how much happened.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Seven days, seven pages. Held-back and merged items stay on the record.</p>
+      </div>
+    </section>
 
     <div class="sf-panel sg-czeu-panel">
       <div class="sd-head"><h5>CZECHIA AND THE EU · LAST 7 DAYS</h5></div>

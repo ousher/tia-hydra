@@ -334,6 +334,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">VYDÁNÍ 10 · 14.–20. PROSINCE 2026 · 7 SBĚRNÝCH DNŮ</div>
+        <h2 class="wk-h">Týden, kdy cílem byl stůl vývojáře.</h2>
+        <p class="section-lead wk-lead">Sedm sběrných dnů, 69 vydaných položek. Útočníci tenhle týden opakovaně nešli po serveru, ale po vývojáři: po jeho přihlašovacích údajích k AI nástrojům, tokenech, CI a po příkazech, které si sám vloží do terminálu.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">Co se skutečně pohnulo</h5>
+          <ol class="wk-arc"><li><span class="wk-d">14. 12.</span><span class="wk-t">Tenké pondělí: tři položky. MCP server CircleCI se zápisem libovolného souboru a <strong>ZITADEL</strong>, kde šlo podle advisory převzít účet bez přihlášení přes registraci passkey.</span></li><li><span class="wk-d">15. 12.</span><span class="wk-t"><strong>Vite</strong>: podle firmy Lupovis se chyba zneužívala už od 15. listopadu a útočníci na vystavených vývojových serverech šli nejdřív po přihlašovacích údajích k AI nástrojům pro programování. Vrátil se Shai-Hulud, tentokrát podle zprávy s cílem na AI agenty, a oficiální vydání MCP serveru pro Zotero bylo podle zprávy unesené a šířilo malware.</span></li><li><span class="wk-d">16. 12.</span><span class="wk-t"><strong>VMware vCenter</strong> v katalogu zneužívaných chyb CISA: obejití přihlášení přes adresářovou službu. Útok na diagnostický software motorů Deutz se podle zprávy rychle rozšířil dodavatelským řetězcem. NetScaler: podle zprávy podezřelý AI agent za šest hodin vynesl konfigurace.</span></li><li><span class="wk-d">17. 12.</span><span class="wk-t"><strong>Cisco Secure Firewall ASA a FTD</strong>: spuštění kódu jako root bez přihlášení, CVSS 10, zneužívané podle Cisco i CISA. CISA hlásí, že chybu ve vCenter už zneužívají ransomwarové skupiny. Útočníci podle zprávy pronikli do CI programovacího jazyka Julia a odnesli klíče AWS a tokeny PyPI.</span></li><li><span class="wk-d">18. 12.</span><span class="wk-t"><strong>ServiceNow AI Platform</strong>: podle výrobce omezené zneužití ještě před nápravou. Microsoft potvrdil zneužívání IIS2Bleed, Barracuda opravila zero-day v ESG. Výzkumníci podle zprávy nastražili balíčky a <strong>AI agenti ve firmách z Fortune 500 si je stáhli</strong>.</span></li><li><span class="wk-d">19. 12.</span><span class="wk-t"><strong>Mitel MiCollab</strong>: osm zneužívaných chyb v katalogu CISA. LiteLLM proxy s chybami, které podle zprávy vedou k převzetí administrace a krádeži klíčů k AI poskytovatelům. <strong>1Password</strong>: únik začal falešným pracovním pohovorem a malwarem na osobním počítači vývojáře. Útok na Orlen podle Notes from Poland vyřadil i výdejní stojany a platby na stanicích v Česku.</span></li><li><span class="wk-d">20. 12.</span><span class="wk-t"><strong>Falešné „opravy“ pod hlášeními chyb na GitHubu</strong>, mimo jiné u OpenAI Codex a Anthropic Claude Code, radí podle BleepingComputer vložit do PowerShellu příkaz, který stáhne zavaděč malwaru. Acronis: dvě zneužité chyby v pluginu pro cPanel.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Kde se to láme</h5>
+          <p>Minulé dva týdny jsme psali o rychlosti útočníka a o tom, že oprava nevrátí, co už uteklo. Tenhle týden se změnilo, <strong>kam útočník míří</strong>. Ne na server v síti, ale na člověka, který kód píše, a na nástroje kolem něj.<br><br>Cesta u 1Passwordu je podle firmy celá popsaná: falešný pohovor, úloha stažená na osobní počítač, přes otevřené SSH na pracovní notebook, odtud token GitHub CLI, pak CI/CD a nakonec produkce. U Vite šli útočníci podle Lupovis nejdřív po přihlašovacích údajích k AI nástrojům. U LiteLLM jde podle zprávy o klíče k AI poskytovatelům. U falešných oprav na GitHubu stačí, aby si vývojář příkaz vložil sám.<br><br><strong>Pracovní stanice vývojáře a přihlašovací údaje jeho AI nástrojů jsou dnes stejně cenné jako produkce, protože do ní vedou.</strong> A nově se ukazuje i druhá strana: AI agent, který si sám stáhne nastražený balíček, je nový vstup, se kterým běžný model hrozeb nepočítá.<br><br>V Česku byl týden klidnější než minulý. Nejbližší zásah přišel přes Polsko: útok na Orlen podle Notes from Poland vyřadil výdejní stojany a platby i na stanicích u nás. Rozsah dopadu v Česku zdroj neupřesňuje a ruský původ zatím potvrzený není.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">158</div>
+          <div class="wk-sl">zpráv nad prahem zadržel během týdne denní strop dvanácti položek<span>Prahem prošlo 227 zpráv, radar vybral 69, vyšlo 69. Opakování z předchozích dnů a komentáře jsme vyřazovali, zprávy o téže události slučovali a zadržené zprávy o obětech ručně přidávali. Strop zasáhl pět ze sedmi dnů.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">Co tenhle přehled neříká</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>Vzorec „cílem je vývojář“ je <strong>náš výklad</strong> přes jednotlivé zprávy, ne zjištění jedné studie. Řada položek stojí na jediném zdroji nebo na tvrzení firmy (Lupovis, 1Password, BleepingComputer), neověřovali jsme je a označení útoků jako „AI“ přebíráme od zdrojů. Počet položek je počet toho, co prošlo prahem a denním stropem, ne míra toho, kolik se toho stalo.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Sedm dnů, sedm stránek. Zadržené i sloučené zprávy zůstávají v záznamu.</p>
+      </div>
+    </section>
 
     <div class="sf-panel sg-czeu-panel">
       <div class="sd-head"><h5>ČESKO A EU · POSLEDNÍCH 7 DNÍ</h5></div>
