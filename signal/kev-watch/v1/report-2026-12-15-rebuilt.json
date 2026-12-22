@@ -1,0 +1,468 @@
+{
+ "ledger_ok": true,
+ "at": "2026-12-17T17:05:38Z",
+ "rule": "v1",
+ "rule_fp": "a53fed91ba987523",
+ "cohorts": {
+  "daily": {
+   "flagged": {
+    "n": 29,
+    "decided": 20,
+    "entered_kev": 12,
+    "rate_of_decided": 0.6,
+    "rate_so_far": 0.414,
+    "lead_days_from_mention": [
+     0,
+     1,
+     1,
+     1,
+     3,
+     4,
+     4,
+     4,
+     4,
+     7,
+     20,
+     55
+    ]
+   },
+   "control": {
+    "n": 1063,
+    "decided": 101,
+    "entered_kev": 6,
+    "rate_of_decided": 0.059,
+    "rate_so_far": 0.006,
+    "lead_days_from_mention": [
+     2,
+     6,
+     7,
+     8,
+     18,
+     47
+    ]
+   },
+   "ratio_of_decided": 10.1,
+   "ratio_note": null
+  },
+  "seed-D193": {
+   "flagged": {
+    "n": 13,
+    "decided": 13,
+    "entered_kev": 0,
+    "rate_of_decided": 0.0,
+    "rate_so_far": 0.0,
+    "lead_days_from_mention": []
+   },
+   "control": {
+    "n": 160,
+    "decided": 160,
+    "entered_kev": 0,
+    "rate_of_decided": 0.0,
+    "rate_so_far": 0.0,
+    "lead_days_from_mention": []
+   },
+   "ratio_of_decided": null,
+   "ratio_note": "kontrola má 0 vstupů — poměr nedefinovaný (nekonečno ≠ důkaz)"
+  }
+ },
+ "secondary": {
+  "by_event": {
+   "daily": {
+    "flagged": {
+     "events": 21,
+     "decided": 12,
+     "entered_kev": 9,
+     "rate_of_decided": 0.75,
+     "largest_event_cves": 6,
+     "largest_event_share": 0.21
+    },
+    "control": {
+     "events": 164,
+     "decided": 36,
+     "entered_kev": 6,
+     "rate_of_decided": 0.167,
+     "largest_event_cves": 427,
+     "largest_event_share": 0.4
+    },
+    "ratio_of_decided": 4.5
+   },
+   "seed-D193": {
+    "flagged": {
+     "events": 12,
+     "decided": 12,
+     "entered_kev": 0,
+     "rate_of_decided": 0.0,
+     "largest_event_cves": 2,
+     "largest_event_share": 0.15
+    },
+    "control": {
+     "events": 76,
+     "decided": 76,
+     "entered_kev": 0,
+     "rate_of_decided": 0.0,
+     "largest_event_cves": 14,
+     "largest_event_share": 0.09
+    },
+    "ratio_of_decided": null
+   }
+  },
+  "epss_below_0_1": {
+   "daily": {
+    "flagged": {
+     "n": 18,
+     "decided": 10,
+     "entered_kev": 8,
+     "rate_of_decided": 0.8
+    },
+    "control": {
+     "n": 950,
+     "decided": 48,
+     "entered_kev": 6,
+     "rate_of_decided": 0.125
+    },
+    "ratio_of_decided": 6.4
+   },
+   "seed-D193": {
+    "flagged": {
+     "n": 12,
+     "decided": 12,
+     "entered_kev": 0,
+     "rate_of_decided": 0.0
+    },
+    "control": {
+     "n": 154,
+     "decided": 154,
+     "entered_kev": 0,
+     "rate_of_decided": 0.0
+    },
+    "ratio_of_decided": null
+   }
+  },
+  "note": "Sekundární metriky neslouží k rozhodnutí (PREREG v1). Událost = týž den + týž odkaz."
+ },
+ "collection": {
+  "2026-09-27": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-09-28": {
+   "offered": 8,
+   "recorded": 8,
+   "gap": 0
+  },
+  "2026-09-29": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-09-30": {
+   "offered": 26,
+   "recorded": 26,
+   "gap": 0
+  },
+  "2026-10-01": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-10-02": {
+   "offered": 31,
+   "recorded": 31,
+   "gap": 0
+  },
+  "2026-10-03": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-10-05": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-10-06": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-10-07": {
+   "offered": 15,
+   "recorded": 15,
+   "gap": 0
+  },
+  "2026-10-09": {
+   "offered": 25,
+   "recorded": 25,
+   "gap": 0
+  },
+  "2026-10-10": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-10-13": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-10-14": {
+   "offered": 8,
+   "recorded": 8,
+   "gap": 0
+  },
+  "2026-10-15": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-10-16": {
+   "offered": 26,
+   "recorded": 26,
+   "gap": 0
+  },
+  "2026-10-17": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-10-21": {
+   "offered": 33,
+   "recorded": 33,
+   "gap": 0
+  },
+  "2026-10-22": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-10-23": {
+   "offered": 752,
+   "recorded": 752,
+   "gap": 0
+  },
+  "2026-10-24": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-10-28": {
+   "offered": 10,
+   "recorded": 10,
+   "gap": 0
+  },
+  "2026-10-29": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-10-30": {
+   "offered": 9,
+   "recorded": 9,
+   "gap": 0
+  },
+  "2026-10-31": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-11-01": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-11-02": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-11-03": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-11-04": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-11-05": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-11-06": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-11-07": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-11-10": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-11-11": {
+   "offered": 6,
+   "recorded": 6,
+   "gap": 0
+  },
+  "2026-11-12": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-11-13": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-11-14": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-11-16": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-11-18": {
+   "offered": 16,
+   "recorded": 16,
+   "gap": 0
+  },
+  "2026-11-19": {
+   "offered": 6,
+   "recorded": 6,
+   "gap": 0
+  },
+  "2026-11-20": {
+   "offered": 9,
+   "recorded": 9,
+   "gap": 0
+  },
+  "2026-11-21": {
+   "offered": 9,
+   "recorded": 9,
+   "gap": 0
+  },
+  "2026-11-22": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-11-24": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-11-25": {
+   "offered": 7,
+   "recorded": 7,
+   "gap": 0
+  },
+  "2026-11-26": {
+   "offered": 12,
+   "recorded": 12,
+   "gap": 0
+  },
+  "2026-11-27": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-11-28": {
+   "offered": 1,
+   "recorded": 1,
+   "gap": 0
+  },
+  "2026-11-29": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-11-30": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-12-01": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-12-02": {
+   "offered": 10,
+   "recorded": 10,
+   "gap": 0
+  },
+  "2026-12-03": {
+   "offered": 4,
+   "recorded": 4,
+   "gap": 0
+  },
+  "2026-12-04": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-12-05": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-12-06": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-12-08": {
+   "offered": 3,
+   "recorded": 3,
+   "gap": 0
+  },
+  "2026-12-09": {
+   "offered": 37,
+   "recorded": 37,
+   "gap": 0
+  },
+  "2026-12-10": {
+   "offered": 7,
+   "recorded": 7,
+   "gap": 0
+  },
+  "2026-12-11": {
+   "offered": 27,
+   "recorded": 27,
+   "gap": 0
+  },
+  "2026-12-12": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-12-14": {
+   "offered": 2,
+   "recorded": 2,
+   "gap": 0
+  },
+  "2026-12-16": {
+   "offered": 46,
+   "recorded": 0,
+   "gap": 46
+  },
+  "2026-12-17": {
+   "offered": 23,
+   "recorded": 0,
+   "gap": 23
+  }
+ },
+ "collection_gaps": 69,
+ "flagged_decided_total": 33,
+ "decision_ready": true
+}

@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEV-WATCH v1 — sealed forward test and result · TIA HYDRA Cyber Signal</title>
+<meta name="description" content="A rule sealed on 26 Sep 2026 predicted which CVEs enter CISA KEV. Result, ledger, hashes and everything that argues against it.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#0b0a0d;--fg:#e9e4dc;--mut:#9a938c;--red:#e8392f;--line:#26232a;--card:#141217}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:56px 24px 80px}
+.k{font:700 13px/1 "JetBrains Mono",monospace;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+h1{font-size:38px;line-height:1.1;margin:14px 0 18px;font-weight:900;letter-spacing:-.01em}
+h2{font-size:22px;margin:42px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+a{color:#ff8a7a}code{font:14px "JetBrains Mono",monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto}pre code{background:none;padding:0;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+th{color:var(--mut);font-weight:600}strong{color:#fff}li{margin:6px 0}
+.top a{color:var(--mut);text-decoration:none;font-size:14px}
+</style></head><body><main>
+<div class="top"><a href="/signal/">← Cyber Signal</a></div>
+<div class="k" style="margin-top:28px">TIA · HYDRA · KEV-WATCH v1</div><h1>KEV-WATCH v1: a sealed forward test, and its result</h1>
+<h1 style="display:none">KEV-WATCH v1: a sealed forward test, and its result</h1>
+<p><strong>Question.</strong> When a news item in the daily Cyber Signal cut says a flaw is being exploited, does its CVE enter CISA's Known Exploited Vulnerabilities (KEV) catalog more often than the CVEs we saw that day without that signal?</p>
+<p><strong>Verdict on 15 Dec 2026: PASSED.</strong> 12 of 20 resolved flagged CVEs entered KEV (60 %) vs 6 of 101 in the control arm (5.9 %). Ratio 10.1, pass bar ratio ≥ 5 and flagged rate ≥ 20 %.</p>
+<h2>Files</h2>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="PREREG-v1.md"><code>PREREG-v1.md</code></a></td>
+<td>the pre-registration, frozen 26 Sep 2026 before the first ledger entry (in Czech). Rule, thresholds, decision trigger.</td>
+</tr>
+<tr>
+<td><a href="ledger-2026-12-15.jsonl"><code>ledger-2026-12-15.jsonl</code></a></td>
+<td>the ledger up to and including the decision run: 1,995 records, append-only, hash-chained.</td>
+</tr>
+<tr>
+<td><a href="decision-v1.json"><code>decision-v1.json</code></a></td>
+<td>the decision record written by the decision run.</td>
+</tr>
+<tr>
+<td><a href="report-2026-12-15-rebuilt.json"><code>report-2026-12-15-rebuilt.json</code></a></td>
+<td>the report as of 15 Dec, <strong>rebuilt</strong> from the ledger prefix (see "Known defects").</td>
+</tr>
+<tr>
+<td><code>anchors/</code><br><a href="anchors/2026-09-26T090201Z/root.tsr">26 Sep .tsr</a> · <a href="anchors/2026-09-26T090201Z/head.txt">head</a><br><a href="anchors/2026-12-15T183001Z/root.tsr">15 Dec .tsr</a> · <a href="anchors/2026-12-15T183001Z/head.txt">head</a></td>
+<td>RFC 3161 timestamp tokens from freetsa.org (<code>root.tsr</code>, not a qualified TSA) over the ledger head seal in <code>head.txt</code>: 26 Sep 2026 09:01:52 GMT (seed sealed, record 227) and 15 Dec 2026 18:30:05 GMT (decision run, record 1,995).</td>
+</tr>
+<tr>
+<td><a href="SHA256SUMS"><code>SHA256SUMS</code></a></td>
+<td>hashes of everything above.</td>
+</tr>
+</tbody>
+</table>
+<h2>How to check it yourself</h2>
+<ol>
+<li><strong>The rule was not changed.</strong> The first ledger record (<code>type: genesis</code>) carries <code>prereg_sha256</code>. It must equal the SHA-256 of <code>PREREG-v1.md</code>: <code>4dd21a4c…7a1f87</code>.</li>
+<li><strong>The ledger was not rewritten.</strong> Each record's <code>seal</code> = SHA-256 of <code>prev</code> + <code>\x1e</code> + the record without <code>seal</code>, as JSON with sorted keys, <code>,</code> <code>:</code> separators, UTF-8. Recompute from genesis:</li>
+</ol>
+<pre><code class="language-python">import hashlib, json
+prev = &quot;0&quot; * 64
+for n, line in enumerate(open(&quot;ledger-2026-12-15.jsonl&quot;, encoding=&quot;utf-8&quot;)):
+    r = json.loads(line)
+    body = json.dumps({k: v for k, v in r.items() if k != &quot;seal&quot;}, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;), ensure_ascii=False)
+    assert r[&quot;prev&quot;] == prev and hashlib.sha256((prev + &quot;\x1e&quot; + body).encode()).hexdigest() == r[&quot;seal&quot;], n
+    prev = r[&quot;seal&quot;]
+print(&quot;ok, head&quot;, prev)
+</code></pre>
+<ol>
+<li><strong>The ledger existed at that time.</strong> The printed head must equal <code>anchors/2026-12-15T183001Z/head.txt</code>, and the seal of record 227 must equal <code>anchors/2026-09-26T090201Z/head.txt</code>. <code>openssl ts -reply -in root.tsr -text</code> shows that exact digest and the time; verify the signature against freetsa.org's published CA certificate.</li>
+<li><strong>The decision used this ledger.</strong> <code>ledger_sha256</code> in <code>decision-v1.json</code> must equal the SHA-256 of <code>ledger-2026-12-15.jsonl</code>.</li>
+<li><strong>The KEV side.</strong> Every CVE with <code>kev_added</code> can be looked up in CISA's public KEV catalog.</li>
+</ol>
+<h2>What argues against the result</h2>
+<ol>
+<li><strong>The seed cohort failed: 0 of 13.</strong> Back-filled from late August to September; most of those flaws had passed their main 0–7 day window before the rule was sealed.</li>
+<li><strong>Per news event, not per CVE, the ratio is 4.5×</strong>, below our own bar. The pre-registration says this secondary metric does not decide; we report it anyway.</li>
+<li><strong>Source mix.</strong> 92 % of the control arm are CISA industrial (ICS) advisories, which rarely enter KEV. Within the same outlets the lift is about 4.5–5×.</li>
+<li><strong>Two collection days (13 and 15 Dec) are missing</strong> in both arms.</li>
+</ol>
+<h2>Known defects in these files (not hidden, not fixed in place)</h2>
+<ul>
+<li><code>decision-v1.json</code> says <code>ratio: 10.17</code>. The correct value is <strong>10.1</strong> (12/20 ÷ 6/101); 10.17 came from dividing already-rounded rates. Fixed in the script afterwards; the sealed file stays as written.</li>
+<li><code>decision-v1.json</code> contains <code>floor_flagged</code> / <code>floor_control</code> (41 % vs 0.6 %). That comparison was our own faulty construction: both numbers count undecided CVEs as misses, so the control figure is not an upper bound and the pair proves nothing. Ignore it.</li>
+<li>We also stamped every head with OpenTimestamps. <strong>Those proofs never anchored</strong>: on 21 Dec both public calendars answered that the commitments are unknown, and nothing reached Bitcoin. We left them out; the RFC 3161 tokens are the only timestamps here.</li>
+<li>The original 15 Dec report file was <strong>overwritten by a later daily run</strong>, so <code>report_sha256</code> in the decision record no longer matches any file. We rebuilt the report from the ledger prefix, whose hash does match <code>ledger_sha256</code>.</li>
+</ul>
+<h2>What this is and is not</h2>
+<p>It catches fresh reports of exploitation, typically 1–7 days before the official list (median lead 4 days, range 0–55). It does not predict which dormant flaws will be weaponised. KEV is a US list: "not in KEV" ≠ "not exploited".</p>
+<p>Checked independently by two reviewers on different models, neither seeing the other's notes. One re-ran the full ledger against the live KEV catalog: zero discrepancies.</p>
+<p>Next: rule v2 with a fresh ledger. v1 cannot be changed.</p>
+<p>TIA · HYDRA · Cyber Signal — https://hydra.tia-framework.com/signal/</p>
+</main></body></html>
