@@ -48,8 +48,8 @@ th{color:var(--mut);font-weight:600}strong{color:#fff}li{margin:6px 0}
 <td>the report as of 15 Dec, <strong>rebuilt</strong> from the ledger prefix (see "Known defects").</td>
 </tr>
 <tr>
-<td><code>anchors/</code><br><a href="anchors/2026-09-26T090201Z/root.tsr">26 Sep .tsr</a> · <a href="anchors/2026-09-26T090201Z/head.txt">head</a><br><a href="anchors/2026-12-15T183001Z/root.tsr">15 Dec .tsr</a> · <a href="anchors/2026-12-15T183001Z/head.txt">head</a></td>
-<td>RFC 3161 timestamp tokens from freetsa.org (<code>root.tsr</code>, not a qualified TSA) over the ledger head seal in <code>head.txt</code>: 26 Sep 2026 09:01:52 GMT (seed sealed, record 227) and 15 Dec 2026 18:30:05 GMT (decision run, record 1,995).</td>
+<td><code>anchors/</code><br>26 Sep: <a href="anchors/2026-09-26T090201Z/root.ots">.ots</a> · <a href="anchors/2026-09-26T090201Z/root.tsr">.tsr</a> · <a href="anchors/2026-09-26T090201Z/head.txt">head</a><br>15 Dec: <a href="anchors/2026-12-15T183001Z/root.ots">.ots</a> · <a href="anchors/2026-12-15T183001Z/root.tsr">.tsr</a> · <a href="anchors/2026-12-15T183001Z/head.txt">head</a></td>
+<td>two independent timestamps over the ledger head seal in <code>head.txt</code>: an OpenTimestamps proof (<code>root.ots</code>, Bitcoin blocks 968668 and 968669 for 26 Sep, 980314 for 15 Dec) and an RFC 3161 token from freetsa.org (<code>root.tsr</code>, not a qualified TSA): 26 Sep 2026 09:01:52 GMT (seed sealed, record 227) and 15 Dec 2026 18:30:05 GMT (decision run, record 1,995).</td>
 </tr>
 <tr>
 <td><a href="SHA256SUMS"><code>SHA256SUMS</code></a></td>
@@ -72,7 +72,7 @@ for n, line in enumerate(open(&quot;ledger-2026-12-15.jsonl&quot;, encoding=&quo
 print(&quot;ok, head&quot;, prev)
 </code></pre>
 <ol start="3">
-<li><strong>The ledger existed at that time.</strong> The printed head must equal <code>anchors/2026-12-15T183001Z/head.txt</code>, and the seal of record 227 must equal <code>anchors/2026-09-26T090201Z/head.txt</code>. <code>openssl ts -reply -in root.tsr -text</code> shows that exact digest and the time; verify the signature against freetsa.org's published CA certificate.</li>
+<li><strong>The ledger existed at that time.</strong> The printed head must equal <code>anchors/2026-12-15T183001Z/head.txt</code>, and the seal of record 227 must equal <code>anchors/2026-09-26T090201Z/head.txt</code>. <code>openssl ts -reply -in root.tsr -text</code> shows that exact digest and the time; verify the signature against freetsa.org's published CA certificate. <code>ots info root.ots</code> (OpenTimestamps client) shows the same digest and the Bitcoin block heights; <code>ots verify -d &lt;digest from head.txt&gt; root.ots</code> checks it against your own Bitcoin node, or compare the merkle root it prints with that block's header in any block explorer.</li>
 <li><strong>The decision used this ledger.</strong> <code>ledger_sha256</code> in <code>decision-v1.json</code> must equal the SHA-256 of <code>ledger-2026-12-15.jsonl</code>.</li>
 <li><strong>The KEV side.</strong> Every CVE with <code>kev_added</code> can be looked up in CISA's public KEV catalog.</li>
 </ol>
@@ -87,7 +87,7 @@ print(&quot;ok, head&quot;, prev)
 <ul>
 <li><code>decision-v1.json</code> says <code>ratio: 10.17</code>. The correct value is <strong>10.1</strong> (12/20 ÷ 6/101); 10.17 came from dividing already-rounded rates. Fixed in the script afterwards; the sealed file stays as written.</li>
 <li><code>decision-v1.json</code> contains <code>floor_flagged</code> / <code>floor_control</code> (41 % vs 0.6 %). That comparison was our own faulty construction: both numbers count undecided CVEs as misses, so the control figure is not an upper bound and the pair proves nothing. Ignore it.</li>
-<li>We also stamped every head with OpenTimestamps. <strong>Those proofs never anchored</strong>: on 21 Dec both public calendars answered that the commitments are unknown, and nothing reached Bitcoin. We left them out; the RFC 3161 tokens are the only timestamps here.</li>
+<li><strong>Correction, 22 Dec 2026:</strong> an earlier version of this page said our OpenTimestamps proofs never anchored and that nothing reached Bitcoin. That was wrong. Our upgrade tool asked the wrong calendar address for the wrong digest, and we reported its error as a fact. Both proofs are in Bitcoin (blocks 968668, 968669 and 980314, checked against block headers from blockstream.info) and are now included.</li>
 <li>The original 15 Dec report file was <strong>overwritten by a later daily run</strong>, so <code>report_sha256</code> in the decision record no longer matches any file. We rebuilt the report from the ledger prefix, whose hash does match <code>ledger_sha256</code>.</li>
 </ul>
 <h2>What this is and is not</h2>
