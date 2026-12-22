@@ -11,6 +11,7 @@ main{max-width:860px;margin:0 auto;padding:56px 24px 80px}
 h1{font-size:38px;line-height:1.1;margin:14px 0 18px;font-weight:900;letter-spacing:-.01em}
 h2{font-size:22px;margin:42px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
 a{color:#ff8a7a}code{font:14px "JetBrains Mono",monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+code,pre{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto}pre code{background:none;padding:0;font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
 th{color:var(--mut);font-weight:600}strong{color:#fff}li{margin:6px 0}
@@ -70,7 +71,7 @@ for n, line in enumerate(open(&quot;ledger-2026-12-15.jsonl&quot;, encoding=&quo
     prev = r[&quot;seal&quot;]
 print(&quot;ok, head&quot;, prev)
 </code></pre>
-<ol>
+<ol start="3">
 <li><strong>The ledger existed at that time.</strong> The printed head must equal <code>anchors/2026-12-15T183001Z/head.txt</code>, and the seal of record 227 must equal <code>anchors/2026-09-26T090201Z/head.txt</code>. <code>openssl ts -reply -in root.tsr -text</code> shows that exact digest and the time; verify the signature against freetsa.org's published CA certificate.</li>
 <li><strong>The decision used this ledger.</strong> <code>ledger_sha256</code> in <code>decision-v1.json</code> must equal the SHA-256 of <code>ledger-2026-12-15.jsonl</code>.</li>
 <li><strong>The KEV side.</strong> Every CVE with <code>kev_added</code> can be looked up in CISA's public KEV catalog.</li>
