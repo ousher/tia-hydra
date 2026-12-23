@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KEV-WATCH v1 — sealed forward test and result · TIA HYDRA Cyber Signal</title>
-<meta name="description" content="A rule sealed on 26 Sep 2026 predicted which CVEs enter CISA KEV. Result, ledger, hashes and everything that argues against it.">
+<meta name="description" content="A rule sealed on 26 Sep 2026 passed its own test for CISA KEV. The real effect is roughly 3–5×, not 10×. Ledger, script, hashes and everything that argues against it.">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--bg:#0b0a0d;--fg:#e9e4dc;--mut:#9a938c;--red:#e8392f;--line:#26232a;--card:#141217}
@@ -20,8 +20,50 @@ th{color:var(--mut);font-weight:600}strong{color:#fff}li{margin:6px 0}
 <div class="top"><a href="/signal/">← Cyber Signal</a></div>
 <div class="k" style="margin-top:28px">TIA · HYDRA · KEV-WATCH v1</div><h1>KEV-WATCH v1: a sealed forward test, and its result</h1>
 <h1 style="display:none">KEV-WATCH v1: a sealed forward test, and its result</h1>
-<p><strong>Question.</strong> When a news item in the daily Cyber Signal cut says a flaw is being exploited, does its CVE enter CISA's Known Exploited Vulnerabilities (KEV) catalog more often than the CVEs we saw that day without that signal?</p>
-<p><strong>Verdict on 15 Dec 2026: PASSED.</strong> 12 of 20 resolved flagged CVEs entered KEV (60 %) vs 6 of 101 in the control arm (5.9 %). Ratio 10.1, pass bar ratio ≥ 5 and flagged rate ≥ 20 %.</p>
+<p><strong>Question.</strong> When the headline of a news item in the daily Cyber Signal cut uses exploitation wording ("exploited", "in the wild", "zero-day" and similar; exact pattern in the pre-registration), does its CVE enter CISA's Known Exploited Vulnerabilities (KEV) catalog more often than CVEs without that wording?</p>
+<p><strong>Verdict on 15 Dec 2026, by the pre-registered rule: PASSED.</strong> 12 of 20 resolved flagged CVEs entered KEV (60 %) vs 6 of 101 in the control arm (5.9 %). Ratio 10.1, pass bar ratio ≥ 5 and flagged rate ≥ 20 %.</p>
+<p><strong>What we think the effect really is: roughly 3–5×, not 10×.</strong> On 22 Dec we re-measured with the same fixed follow-up window for both arms, within news outlets only. This analysis was done after seeing the data and does not change the verdict.</p>
+<table>
+<thead>
+<tr>
+<th>follow-up window</th>
+<th>per CVE</th>
+<th>ratio (95 % CI)</th>
+<th>per story</th>
+<th>ratio (95 % CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 days</td>
+<td>10/23 vs 4/48</td>
+<td>5.2 (1.8–14.9)</td>
+<td>7/20 vs 4/48</td>
+<td>4.2 (1.4–12.8)</td>
+</tr>
+<tr>
+<td>14 days</td>
+<td>11/23 vs 4/43</td>
+<td>5.1 (1.8–14.3)</td>
+<td>8/20 vs 4/43</td>
+<td>4.3 (1.5–12.6)</td>
+</tr>
+<tr>
+<td>30 days</td>
+<td>8/17 vs 4/33</td>
+<td>3.9 (1.4–11.1)</td>
+<td>6/15 vs 4/33</td>
+<td>3.3 (1.1–10.0)</td>
+</tr>
+<tr>
+<td>60 days</td>
+<td>6/10 vs 1/9</td>
+<td>5.4 (0.8–36.7)</td>
+<td>4/8 vs 1/9</td>
+<td>4.5 (0.6–32.4)</td>
+</tr>
+</tbody>
+</table>
 <h2>Files</h2>
 <table>
 <thead>
@@ -52,6 +94,14 @@ th{color:var(--mut);font-weight:600}strong{color:#fff}li{margin:6px 0}
 <td>two independent timestamps over the ledger head seal in <code>head.txt</code>: an OpenTimestamps proof (<code>root.ots</code>, Bitcoin blocks 968668 and 968669 for 26 Sep, 980314 for 15 Dec) and an RFC 3161 token from freetsa.org (<code>root.tsr</code>, not a qualified TSA): 26 Sep 2026 09:01:52 GMT (seed sealed, record 227) and 15 Dec 2026 18:30:05 GMT (decision run, record 1,995).</td>
 </tr>
 <tr>
+<td><a href="recheck.py"><code>recheck.py</code></a></td>
+<td>recomputes the verdict, the window table and the figures in points 2, 3, 4 and 6 below. Python, no dependencies.</td>
+</tr>
+<tr>
+<td><a href="kev-2026-12-22.json"><code>kev-2026-12-22.json</code></a></td>
+<td>the CISA KEV catalog as fetched on 22 Dec 2026 (version 2026.12.22), used by <code>recheck.py</code>.</td>
+</tr>
+<tr>
 <td><a href="SHA256SUMS"><code>SHA256SUMS</code></a></td>
 <td>hashes of everything above.</td>
 </tr>
@@ -74,14 +124,18 @@ print(&quot;ok, head&quot;, prev)
 <ol start="3">
 <li><strong>The ledger existed at that time.</strong> The printed head must equal <code>anchors/2026-12-15T183001Z/head.txt</code>, and the seal of record 227 must equal <code>anchors/2026-09-26T090201Z/head.txt</code>. <code>openssl ts -reply -in root.tsr -text</code> shows that exact digest and the time; verify the signature against freetsa.org's published CA certificate. <code>ots info root.ots</code> (OpenTimestamps client) shows the same digest and the Bitcoin block heights; <code>ots verify -d &lt;digest from head.txt&gt; root.ots</code> checks it against your own Bitcoin node, or compare the merkle root it prints with that block's header in any block explorer.</li>
 <li><strong>The decision used this ledger.</strong> <code>ledger_sha256</code> in <code>decision-v1.json</code> must equal the SHA-256 of <code>ledger-2026-12-15.jsonl</code>.</li>
+<li><strong>The numbers.</strong> <code>python recheck.py ledger-2026-12-15.jsonl kev-2026-12-22.json 2026-12-22</code></li>
 <li><strong>The KEV side.</strong> Every CVE with <code>kev_added</code> can be looked up in CISA's public KEV catalog.</li>
 </ol>
 <h2>What argues against the result</h2>
 <ol>
-<li><strong>The seed cohort failed: 0 of 13.</strong> Back-filled from late August to September; most of those flaws had passed their main 0–7 day window before the rule was sealed.</li>
-<li><strong>Per news event, not per CVE, the ratio is 4.5×</strong>, below our own bar. The pre-registration says this secondary metric does not decide; we report it anyway.</li>
-<li><strong>Source mix.</strong> 92 % of the control arm are CISA industrial (ICS) advisories, which rarely enter KEV. Within the same outlets the lift is about 4.5–5×.</li>
-<li><strong>Two collection days (13 and 15 Dec) are missing</strong> in both arms.</li>
+<li><strong>The starting cohort failed: 0 of 13.</strong> It was back-filled from late August to September, before the rule was sealed.</li>
+<li><strong>The comparison is easy.</strong> 981 of 1,063 control CVEs (92 %) come from CISA industrial (ICS) advisories, which rarely enter KEV. Across all sources the fixed-window ratio is above 50×; that mostly measures the source mix.</li>
+<li><strong>The pre-registered metric is badly designed.</strong> It counts resolved CVEs only: a KEV entry resolves at once, a miss after 60 days. Within news outlets alone it gives 12 of 14 vs 5 of 11, a ratio of <strong>1.9</strong>, below our own kill line of 2. Fixed windows avoid this.</li>
+<li><strong>The trigger was ambiguous.</strong> The pre-registration says "≥ 20 resolved flagged CVEs" without naming the cohort. We used the daily cohort only and wrote that into the decision script on 13 Dec, when 19 of the 20 results were already visible. Triggered by both cohorts together, the decision would have fallen on 26 Nov: a pass if both cohorts are pooled (8 of 21 vs 3 of 163, ratio 20.7), a kill if judged on the daily cohort alone (8 of 8 vs 3 of 3, ratio 1.0).</li>
+<li><strong>Per news event, the pre-registered metric gives 4.5×</strong>, below our own bar. It is a secondary metric and does not decide.</li>
+<li><strong>Most flagged CVEs were excluded.</strong> 82 of 111 were already in KEV when we recorded them.</li>
+<li><strong>Exploitation wording is not a claim of exploitation.</strong> The pattern also matches headlines about a published exploit or active scanning.</li>
 </ol>
 <h2>Known defects in these files (not hidden, not fixed in place)</h2>
 <ul>
@@ -89,10 +143,13 @@ print(&quot;ok, head&quot;, prev)
 <li><code>decision-v1.json</code> contains <code>floor_flagged</code> / <code>floor_control</code> (41 % vs 0.6 %). That comparison was our own faulty construction: both numbers count undecided CVEs as misses, so the control figure is not an upper bound and the pair proves nothing. Ignore it.</li>
 <li><strong>Correction, 22 Dec 2026:</strong> an earlier version of this page said our OpenTimestamps proofs never anchored and that nothing reached Bitcoin. That was wrong. Our upgrade tool asked the wrong calendar address for the wrong digest, and we reported its error as a fact. Both proofs are in Bitcoin (blocks 968668, 968669 and 980314, checked against block headers from blockstream.info) and are now included.</li>
 <li>The original 15 Dec report file was <strong>overwritten by a later daily run</strong>, so <code>report_sha256</code> in the decision record no longer matches any file. We rebuilt the report from the ledger prefix, whose hash does match <code>ledger_sha256</code>.</li>
+<li><strong>Correction, 23 Dec 2026:</strong> earlier versions of this page gave the within-outlet lift as "about 4.5–5×" without saying that it used a different metric from the verdict, described flagged items as saying that a flaw is exploited, and said two collection days (13 and 15 Dec) were missing. They were not missing: those days brought no new CVE.</li>
+<li>31 of 1,092 CVEs in the daily test were recorded the day after they appeared, not the same day.</li>
 </ul>
 <h2>What this is and is not</h2>
-<p>It catches fresh reports of exploitation, typically 1–7 days before the official list (median lead 4 days, range 0–55). It does not predict which dormant flaws will be weaponised. KEV is a US list: "not in KEV" ≠ "not exploited".</p>
+<p>It catches fresh exploitation wording in security headlines, usually days before the official list (median lead 4 days, range 0–55). It does not predict which dormant flaws will be weaponised. KEV is a US list: "not in KEV" ≠ "not exploited".</p>
 <p>Checked independently by two reviewers on different models, neither seeing the other's notes. One re-ran the full ledger against the live KEV catalog: zero discrepancies.</p>
-<p>Next: rule v2 with a fresh ledger. v1 cannot be changed.</p>
+<p>The metric flaw and the ambiguous trigger were not caught in that check; we found them on 22 Dec.</p>
+<p>Next: v2 with a fixed follow-up window, a like-for-like control group, one unambiguous trigger and a fresh ledger. v1 cannot be changed.</p>
 <p>TIA · HYDRA · Cyber Signal — https://hydra.tia-framework.com/signal/</p>
 </main></body></html>
