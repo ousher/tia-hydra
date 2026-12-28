@@ -328,6 +328,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">VYDÁNÍ 11 · 21.–27. PROSINCE 2026 · 7 SBĚRNÝCH DNŮ</div>
+        <h2 class="wk-h">Týden, kdy útočník přišel přes dodavatele.</h2>
+        <p class="section-lead wk-lead">Sedm sběrných dnů, 63 vydaných položek. Opakoval se jeden tvar: napadený byl někdo uprostřed, cloudová služba, distributor, doplněk nebo cizí skript na webu, a škoda vznikla u jeho zákazníků.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">Co se skutečně pohnulo</h5>
+          <ol class="wk-arc"><li><span class="wk-d">21. 12.</span><span class="wk-t">Tenké pondělí, dvě položky. <strong>Keycloak</strong>: kritická chyba v přihlašování se podle BleepingComputer zneužívá v útocích. Ve Spojených státech padl trest 100 měsíců za útoky na energetiku podporované Ruskem.</span></li><li><span class="wk-d">22. 12.</span><span class="wk-t"><strong>Ivanti</strong>: útočníci se podle upozornění firmy, jak ho cituje The Hacker News, dostali k databázi přihlašovacích údajů, které zákazníci sdíleli s jejím cloudovým ITSM. JFrog hlásí tisíce falešných dovedností pro AI agenty na skills.sh. Apple opravil v iOS chybu, která mohla být podle něj zneužita proti konkrétním vybraným osobám.</span></li><li><span class="wk-d">23. 12.</span><span class="wk-t"><strong>Dicker Data</strong>: útočník se podle firmy dostal do prostředí, ze kterých australský distributor spravuje služby Microsoft svých partnerů. <strong>ClickDimensions</strong>: Huntress podle The Hacker News hlásí zneužití tajemství aplikace v 18 tenantech. Škodlivou verzi balíčku PyMilvus vydal podle SafeDep vlastní vydávací proces projektu. Konsorcium W3C podle The Hacker News resetovalo hesla všech účtů.</span></li><li><span class="wk-d">24. 12.</span><span class="wk-t">Microsoft uvádí, že si útočník z případu Ivanti v několika tenantech <strong>přidal vlastní tajemství a certifikáty</strong>. Samotná výměna ukradených údajů proto podle The Hacker News nemusí stačit. CISA zapsala do katalogu zneužívaných chyby Quantum CatDV a Movable Type. Casio podle zprávy uvádí únik u firmy Yotpo, 1,35 milionu záznamů.</span></li><li><span class="wk-d">25. 12.</span><span class="wk-t"><strong>PaperCut</strong> varuje před cílenými útoky na servery dostupné z internetu, oprava je ohlášená na půlnoc z pondělí na úterý 29. 12. našeho času. Google našel rok starý backdoor v balíčku anacron pro Debian, zasažené je Ubuntu 26.10 a vývojové větve Debianu.</span></li><li><span class="wk-d">26. 12.</span><span class="wk-t"><strong>Adminer</strong>: kritická chyba, spuštění kódu bez účtu, oprava ve verzi 6.3.4. Coinbase potvrdila krádež firemních peněz přes chybu ve zpracování vkladů, výši neuvedla.</span></li><li><span class="wk-d">27. 12.</span><span class="wk-t"><strong>Orlando Health</strong> uvádí, že výpadek její sítě nemocnic souvisí s útokem ARTEXu. <strong>Supré</strong>: škodlivý kód se podle ABC dostal na pokladnu e-shopu přes cizí nástroj na sledování webu. Nexi potvrdila krádež údajů karet z asi 42 000 transakcí.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Kde se to láme</h5>
+          <p>Minulý týden jsme psali, že cílem je stůl vývojáře. Tenhle týden šlo o krok dál: útočník si vybral místo, <strong>kde už cizí důvěra leží pohromadě</strong>.<br><br>U Ivanti to byla databáze údajů, kterými se cloudová služba přihlašuje k zákazníkům. U Dicker Data delegovaná správcovská práva: cílem bylo podle firmy 62 tenantů 53 partnerů a útočník se dostal do několika z nich. U ClickDimensions tajemství jediné aplikace. U Supré skript třetí strany na pokladně. V žádném z těch čtyř případů zdroje nepopisují chybu na straně zákazníka jako cestu dovnitř.<br><br>Mění to i úklid. Přihlášení tajemstvím aplikace neprochází přes MFA, a u Dicker Data útočník MFA obešel dočasnými přístupovými kódy. A když si v tenantu přidá vlastní tajemství, funguje mu i po výměně těch ukradených. <strong>Otázka po takovém incidentu proto není jen „vyměnili jsme heslo?“, ale „co si tu mezitím založil?“</strong> Naše rada: projít aplikace a integrace, které mají přístup k vašemu cloudu, u každé vědět, komu patří a co smí, a po incidentu u dodavatele hledat nové účty, tajemství a certifikáty.<br><br>V Česku: NÚKIB 21. 12. upozornil, že autonomních útoků s pomocí AI přibývá.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">45</div>
+          <div class="wk-sl">zpráv nad prahem zadržel během týdne denní strop dvanácti položek<span>Prahem prošlo 106 zpráv, radar vybral 61, vyšlo 63. Opakování z předchozích dnů a komentáře jsme vyřazovali, zprávy o téže události slučovali a některé zadržené zprávy ručně přidávali. Strop zasáhl čtyři ze sedmi dnů.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">Co tenhle přehled neříká</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>Vzorec „přes dodavatele“ je <strong>náš výklad</strong> přes jednotlivé zprávy. Zdroje, které jsme četli, tyto případy navzájem nespojují a my netvrdíme, že za nimi stojí stejný útočník. Jak se útočník dostal k databázi Ivanti, k údajům Dicker Data a k tajemství ClickDimensions, zdroje při našich vydáních neuváděly. Řada položek stojí na jediném zdroji nebo na tvrzení firmy a označení útoků jako „AI“ přebíráme od zdrojů. Popisy odpovídají stavu ve dnech vydání. Počet položek je počet toho, co prošlo prahem, denním stropem a ručním výběrem, ne míra toho, kolik se toho stalo.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Sedm dnů, sedm stránek. Zadržené i sloučené zprávy zůstávají v záznamu.</p>
+      </div>
+    </section>
 
     <div class="sf-panel sg-czeu-panel">
       <div class="sd-head"><h5>ČESKO A EU · POSLEDNÍCH 7 DNÍ</h5></div>

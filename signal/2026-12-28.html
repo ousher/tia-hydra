@@ -327,6 +327,42 @@
     </div>
 
 
+    <section class="wk" id="week">
+      <div class="container">
+        <div class="section-mark glt">EDITION 11 · 21–27 DECEMBER 2026 · 7 COLLECTION DAYS</div>
+        <h2 class="wk-h">The week the attacker came through the supplier.</h2>
+        <p class="section-lead wk-lead">Seven collection days, 63 published items. One shape kept repeating: the one breached was someone in the middle, a cloud service, a distributor, an add-on or a third-party script on a website, and the damage landed on their customers.</p>
+
+        <div class="wk-cols">
+         <div>
+          <h5 class="wk-sub">What actually moved</h5>
+          <ol class="wk-arc"><li><span class="wk-d">21 Dec</span><span class="wk-t">A thin Monday, two items. <strong>Keycloak</strong>: a critical login flaw is being exploited in attacks, according to BleepingComputer. In the United States, a 100-month sentence for Russia-backed attacks on the energy sector.</span></li><li><span class="wk-d">22 Dec</span><span class="wk-t"><strong>Ivanti</strong>: according to the company's advisory, as quoted by The Hacker News, attackers reached a database of credentials that customers had shared with its cloud ITSM. JFrog reports thousands of fake skills for AI agents on skills.sh. Apple fixed an iOS flaw that it says may have been exploited against specific targeted individuals.</span></li><li><span class="wk-d">23 Dec</span><span class="wk-t"><strong>Dicker Data</strong>: the company says an attacker got into environments from which the Australian distributor manages its partners' Microsoft services. <strong>ClickDimensions</strong>: Huntress, according to The Hacker News, reports abuse of the application's secret in 18 tenants. A malicious version of the PyMilvus package was, according to SafeDep, published by the project's own release process. The W3C reset the passwords of all accounts, according to The Hacker News.</span></li><li><span class="wk-d">24 Dec</span><span class="wk-t">Microsoft says the attacker in the Ivanti case <strong>added their own secrets and certificates</strong> in several tenants. Per The Hacker News, replacing the stolen credentials alone may therefore not be enough. CISA added Quantum CatDV and Movable Type flaws to its exploited catalogue. Casio reportedly attributes a leak of 1.35 million records to the company Yotpo.</span></li><li><span class="wk-d">25 Dec</span><span class="wk-t"><strong>PaperCut</strong> warns of targeted attacks on internet-facing servers; the fix is announced for midnight Central European Time between Monday and Tuesday 29 Dec. Google found a year-old backdoor in Debian's anacron package; Ubuntu 26.10 and Debian's development branches are affected.</span></li><li><span class="wk-d">26 Dec</span><span class="wk-t"><strong>Adminer</strong>: a critical flaw, code execution without an account, fixed in version 6.3.4. Coinbase confirmed the theft of company funds through a deposit-processing flaw and did not state the amount.</span></li><li><span class="wk-d">27 Dec</span><span class="wk-t"><strong>Orlando Health</strong> says the outage in its hospital network is tied to an attack by ARTEX. <strong>Supré</strong>: malicious code reached the online store's checkout through a third-party web-tracking tool, according to the ABC. Nexi confirmed the theft of card data from about 42,000 transactions.</span></li></ol>
+         </div>
+         <div>
+        <div class="wk-turn">
+          <h5 class="wk-sub">Where it breaks</h5>
+          <p>Last week we wrote that the target was the developer's desk. This week it went a step further: the attacker picked the place <strong>where other people's trust is already piled up</strong>.<br><br>At Ivanti it was a database of the credentials a cloud service uses to log in to its customers. At Dicker Data it was delegated admin rights: according to the company, 62 tenants of 53 partners were targeted and the attacker got into several of them. At ClickDimensions it was the secret of a single application. At Supré it was a third-party script on the checkout. In none of those four cases do the sources describe a flaw on the customer's side as the way in.<br><br>It changes the clean-up too. A login with an application's secret does not go through MFA, and at Dicker Data the attacker got around MFA with temporary access passes. And once they add a secret of their own in a tenant, it keeps working after the stolen ones are replaced. <strong>So the question after such an incident is not only “did we change the password?” but “what did they set up here in the meantime?”</strong> Our advice: go through the applications and integrations that have access to your cloud, know who owns each one and what it is allowed to do, and after an incident at a supplier look for new accounts, secrets and certificates.<br><br>In Czechia, the national cyber agency NÚKIB warned on 21 Dec that autonomous AI-assisted attacks are on the rise.</p>
+        </div>
+
+        <div class="wk-stat">
+          <div class="wk-n">45</div>
+          <div class="wk-sl">items above the threshold were held back this week by the daily cap of twelve<span>106 reports passed the threshold, the radar selected 61, and 63 were published. We removed repeats from previous days and commentary, merged reports about the same event and added some held-back reports by hand. The cap was hit on four of the seven days.</span></div>
+        </div>
+
+        <div class="wk-lim">
+          <h5 class="wk-sub">What this summary does not say</h5>
+          <!-- 🔴 D180 — limits NESE HTML, stejně jako arc[].what a turn.
+               Šest dní na živé stránce svítilo doslovné &lt;strong&gt;ceiling,
+               not a volume&lt;/strong&gt;, protože se tohle pole escapovalo.
+               Zrovna v sekci „co z toho nevyplývá", tedy tam, kde jde
+               o důvěryhodnost. Text je NÁŠ, ne cizí vstup. -->
+          <p>The “through the supplier” pattern is <strong>our reading</strong> across individual reports. The sources we read do not link these cases to one another, and we do not claim the same attacker is behind them. How the attacker got to Ivanti's database, Dicker Data's credentials and the ClickDimensions secret was not stated by the sources at the time of our editions. Many items rest on a single source or on a company's claim, and we take the “AI” label on attacks from the sources. Descriptions reflect the state on the days of publication. The number of items is the number that passed the threshold, the daily cap and manual selection, not a measure of how much happened.</p>
+        </div>
+         </div>
+        </div>
+        <p class="wk-cta">Seven days, seven pages. Held-back and merged items stay on the record.</p>
+      </div>
+    </section>
 
     <div class="sf-panel sg-czeu-panel">
       <div class="sd-head"><h5>CZECHIA AND THE EU · LAST 7 DAYS</h5></div>
